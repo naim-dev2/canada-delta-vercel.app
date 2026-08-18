@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canada Trademark Registry - Independent Information Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Canada Flag Logo -->
+                <div class="w-12 h-9 bg-white border border-gray-200 flex items-center justify-center rounded shadow-sm overflow-hidden p-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" class="w-full h-full object-cover">
+                        <path fill="#ff0000" d="M0 0h1200v600H0z"/>
+                        <path fill="#fff" d="M300 0h600v600H300z"/>
+                        <path fill="#ff0000" d="M547 167.5L523.5 240H445l64 46.5L485 360l62-45 62 45-24-73.5 64-46.5h-78.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        Canada Trademark Registry
+                        <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-medium">Canada</span>
+                    </h1>
+                    <p class="text-xs text-gray-500">Independent Trademark Information Portal</p>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="flex gap-6 font-medium text-sm text-gray-600">
+                    <li><a href="#home" class="hover:text-red-600 transition">Home</a></li>
+                    <li><a href="#search" class="hover:text-red-600 transition">Trademark Search</a></li>
+                    <li><a href="#about" class="hover:text-red-600 transition">About</a></li>
+                    <li><a href="#contact" class="hover:text-red-600 transition">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Disclaimer Banner -->
+    <div class="bg-amber-50 border-l-4 border-amber-400 p-3 text-xs sm:text-sm text-amber-800 max-w-7xl mx-auto w-full my-3 px-4 shadow-sm">
+        <strong>Disclaimer:</strong> This is an independent informational and demonstration website. It is not affiliated with, endorsed by, or operated by the Canadian Government, CIPO, or any other government agency. Information displayed on this website should not be considered an official government record or trademark certificate.
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 w-full space-y-10">
+
+        <!-- Home Section -->
+        <section id="home" class="space-y-6">
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Canada Trademark Database</h2>
+                <p class="text-gray-600">Search trademark applications and trademark records in Canada.</p>
+            </div>
+
+            <!-- Quick Search Box -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="text-lg font-semibold text-gray-800 mb-4">Quick Search</div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="quickSearchInput" placeholder="Enter Trademark Name or App No. (e.g., CA-TM-542187)" class="flex-grow border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <button onclick="handleSearch()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-lg font-medium transition shadow-sm">Search</button>
+                </div>
+                <div class="text-xs text-gray-500 mt-3 flex flex-wrap gap-2 items-center">
+                    <span>Examples:</span>
+                    <span class="bg-gray-100 px-2 py-1 rounded text-gray-700 cursor-pointer" onclick="fillSearch('CA-TM-542187')">CA-TM-542187</span>
+                    <span class="bg-gray-100 px-2 py-1 rounded text-gray-700 cursor-pointer" onclick="fillSearch('MAPLE LEAF')">MAPLE LEAF</span>
+                    <span class="bg-gray-100 px-2 py-1 rounded text-gray-700 cursor-pointer" onclick="fillSearch('NORTHERN BREW')">NORTHERN BREW</span>
+                </div>
+            </div>
+
+            <!-- Public Database Announcement -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-3">
+                <h3 class="text-lg font-semibold text-gray-900">Public Database Announcement</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Welcome to the Canada Trademark Registry independent information system. This portal allows public search access to indexed trademark data for reference and organizational purposes.</p>
+                <p class="text-gray-600 text-sm leading-relaxed">To verify trademark registrations for legal proceedings, official certificates, or priority claims, please consult official governmental intellectual property channels (CIPO).</p>
+            </div>
+
+            <!-- Recently Indexed Trademark Applications Table -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Recently Indexed Trademark Applications</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 border-b border-gray-200">
+                                <th class="p-3">Logo</th>
+                                <th class="p-3">Application No.</th>
+                                <th class="p-3">Trademark Name</th>
+                                <th class="p-3">Applicant / Owner</th>
+                                <th class="p-3">Class</th>
+                                <th class="p-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trademarkTableBody" class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="p-3 font-medium text-red-600">CA-TM-542187</td>
+                                <td class="p-3 font-semibold flex items-center gap-2">
+                                    <img src="images/21046.jpg" alt="Star Line Logo" class="w-8 h-8 object-contain">
+                                    Star Line
+                                </td>
+                                <td class="p-3">Star Line Specialized Hospital</td>
+                                <td class="p-3">44</td>
+                                <td class="p-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-medium">Registered</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-red-600">CA-TM-982143</td>
+                                <td class="p-3 font-semibold">NORTHERN BREW</td>
+                                <td class="p-3">Great White North Beverages Ltd.</td>
+                                <td class="p-3">30</td>
+                                <td class="p-3"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-medium">Examined</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-red-600">CA-TM-110294</td>
+                                <td class="p-3 font-semibold">ARCTIC SHIELD</td>
+                                <td class="p-3">Vancouver Gear Co.</td>
+                                <td class="p-3">25</td>
+                                <td class="p-3"><span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-xs font-medium">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trademark Search Section -->
+        <section id="search" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4">
+            <h2 class="text-2xl font-bold text-gray-900">Trademark Search</h2>
+            <p class="text-gray-600 text-sm">Search trademark records by Application Number or Trademark Name.</p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <input type="text" placeholder="Search Trademark" class="flex-grow border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-500">
+                <button class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-2.5 rounded-lg font-medium transition">Filter Records</button>
+            </div>
+            <p class="text-xs text-gray-500">Search criteria is case-insensitive. Example formats: <strong class="text-gray-700">CA-TM-542187</strong> or <strong class="text-gray-700">MAPLE LEAF</strong>.</p>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4">
+            <h2 class="text-2xl font-bold text-gray-900">About Canada Trademark Registry</h2>
+            <p class="text-gray-600 text-sm">Information regarding this independent portal and database scope.</p>
+            <div class="space-y-3 pt-2">
+                <h3 class="font-semibold text-gray-800 text-md">Portal Overview</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Canada Trademark Registry is an independent informational portal created to provide a simple interface for viewing and organizing trademark-related information.</p>
+
+                <h3 class="font-semibold text-gray-800 text-md">Purpose & Scope</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">This application serves as an accessible reference platform designed with standard database visual layouts. It features streamlined database query options, class definitions, and application status summaries for research and testing purposes.</p>
+
+                <h3 class="font-semibold text-gray-800 text-md">Legal Notice & Non-Affiliation</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Disclaimer: This is an independent informational and demonstration website. It is not affiliated with, endorsed by, or operated by the Canadian Government, CIPO, or any other government agency. Information displayed on this website should not be considered an official government record or trademark certificate.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-4">
+            <h2 class="text-2xl font-bold text-gray-900">Contact Information</h2>
+            <p class="text-gray-600 text-sm">Inquiries regarding portal data and general informational feedback.</p>
+            
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm text-green-700 font-medium">
+                Thank you. Your message has been received.
+            </div>
+
+            <div class="space-y-2 pt-2 text-sm text-gray-600">
+                <p><strong>Operation Type:</strong> Independent Public Informational Database Demo</p>
+                <p><strong>Jurisdiction Reference:</strong> Canada (CA)</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12 border-t border-gray-800 text-center text-sm space-y-3">
+        <div class="font-bold text-white text-lg">Canada Trademark Registry</div>
+        <div class="text-xs text-gray-500">Independent Trademark Information Portal</div>
+        <div class="flex justify-center gap-4 text-xs">
+            <a href="#home" class="hover:text-white">Home</a> |
+            <a href="#search" class="hover:text-white">Trademark Search</a> |
+            <a href="#about" class="hover:text-white">About</a> |
+            <a href="#contact" class="hover:text-white">Contact</a>
+        </div>
+        <div class="text-xs text-gray-600 pt-2">© 2026 Canada Trademark Registry. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+cdn.tailwindcss.com
