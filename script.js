@@ -5,7 +5,7 @@ const trademarkDatabase = [
         owner: "Star Line Specialized Hospital",
         class: "44",
         status: "Published",
-        logo: "images/21046.jpg" // স্টার লাইন হাসপাতালের লোগো
+        logo: "Images/21046.jpg" // স্টার লাইন হাসপাতালের লোগো
     },
     {
         id: "CA-TM-982143",
@@ -13,7 +13,7 @@ const trademarkDatabase = [
         owner: "Voyanza Tours",
         class: "39 — Transport; packaging and storage of goods; travel arrangement.",
         status: "Active",
-        logo: "images/21045.jpg" // বানান সংশোধন করে .jpg করা হয়েছে
+        logo: "Images/21045.jpg" // বানান সংশোধন করে .jpg করা হয়েছে
     },
     {
         id: "CA-TM-110294",
@@ -21,7 +21,7 @@ const trademarkDatabase = [
         owner: "Eduvex Global",
         class: "41",
         status: "Active",
-        logo: "images/21044.jpg" // এডুভেক্স গ্লোবালের লোগো
+        logo: "Images/21044.jpg" // এডুভেক্স গ্লোবালের লোগো
     }
 ];
 
